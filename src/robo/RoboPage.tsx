@@ -13,12 +13,15 @@ import {
   ShieldCheck,
   ShoppingBag,
   Target,
+  Users,
   Wrench,
   XCircle,
 } from "lucide-react";
 import Container from "../components/ui/Container";
 import Reveal from "../components/ui/Reveal";
 import RoboConsole from "./RoboConsole";
+import ScrollCarousel from "../components/ui/ScrollCarousel";
+import ImageCard from "../components/ui/ImageCard";
 import { CHECKOUT_URL, INSTAGRAM_URL, PRICE_INSTALLMENTS, PRICE_PROMO } from "../lib/config";
 
 function Cta({ children = "QUERO O ROBÔ", className = "" }: { children?: string; className?: string }) {
@@ -61,6 +64,22 @@ const RECEBE = [
   { icone: Wrench, t: "Construtor de Sites", d: "O agente que monta o site do cliente com IA pra você mandar a prévia antes de qualquer reunião." },
   { icone: GraduationCap, t: "Curso de uso", d: "Aulas mostrando como ligar, escolher o nicho, ajustar as mensagens e fechar a venda do site." },
   { icone: ShieldCheck, t: "Instalação com ajuda", d: "Eu te ajudo a instalar e deixar o robô rodando no seu computador." },
+  { icone: Users, t: "Grupo de suporte", d: "Acesso ao grupo com os alunos e comigo pra tirar dúvida, mostrar a conversa e pedir ajuda pra fechar." },
+];
+
+// Prints reais do grupo de suporte (os mesmos do site do curso).
+const PRINTS = [
+  { src: "/images/suporte-01.webp", alt: "Aluno agradecendo após fechar uma venda e receber o pagamento" },
+  { src: "/images/suporte-02.webp", alt: "Tirando dúvida de aluno no grupo sobre como abordar clientes" },
+  { src: "/images/suporte-03.webp", alt: "Ajudando aluno no grupo com o follow-up da prospecção" },
+  { src: "/images/suporte-04.webp", alt: "Aluno fechando venda de site por R$1.000" },
+  { src: "/images/suporte-05.webp", alt: "Aluno entregando sua primeira landing page" },
+  { src: "/images/suporte-06.webp", alt: "Alunos comentando a qualidade do primeiro site entregue" },
+  { src: "/images/suporte-07.webp", alt: "Aluno contando que fechou dois contratos de R$1.200" },
+  { src: "/images/suporte-08.webp", alt: "Aluno comemorando no grupo um contrato de R$4.500 com uma clínica de estética" },
+  { src: "/images/suporte-09.webp", alt: "Aluno fechando site mais Google Meu Negócio por R$1.297" },
+  { src: "/images/suporte-10.webp", alt: "Comprovante de Pix de R$1.000 recebido por um aluno" },
+  { src: "/images/suporte-11.webp", alt: "Comprovante de Pix de R$800 recebido por um aluno" },
 ];
 
 const BONUS = [
@@ -92,6 +111,10 @@ const FAQ = [
   {
     q: "Meu WhatsApp pode ser bloqueado?",
     a: "O robô manda poucas mensagens por dia e com intervalo entre elas, justamente pra reduzir esse risco. Mesmo assim, use um número separado do seu pessoal.",
+  },
+  {
+    q: "Vou ter suporte depois de comprar?",
+    a: "Sim. Você entra no grupo de suporte com os alunos e comigo, além da minha ajuda na instalação do robô.",
   },
   { q: "Os cursos de E-commerce e Tráfego são cobrados à parte?", a: "Não. Eles vêm de bônus junto com o robô." },
   { q: "E se eu não gostar?", a: "Você tem 7 dias de garantia. Pediu dentro do prazo, recebe o valor de volta." },
@@ -311,6 +334,19 @@ export default function RoboPage() {
               Resultado do meu robô, no meu número. O seu depende do nicho, da cidade e de como você conduz a conversa.
             </p>
           </Container>
+        </section>
+
+        {/* GRUPO DE SUPORTE */}
+        <section id="suporte" className="border-y border-white/10 bg-[#0b0d0e] pb-10 pt-24">
+          <Container>
+            <Titulo kicker="Grupo de suporte">Você não fica sozinho depois de comprar.</Titulo>
+            <Reveal className="mx-auto mt-5 max-w-2xl text-center">
+              <p className="text-lg text-muted">
+                Prints reais do grupo: alunos tirando dúvida, fechando venda de site e recebendo ajuda direto comigo.
+              </p>
+            </Reveal>
+          </Container>
+          <ScrollCarousel items={PRINTS} renderItem={(item) => <ImageCard src={item.src} alt={item.alt} />} />
         </section>
 
         {/* O QUE RECEBE */}
