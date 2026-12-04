@@ -24,5 +24,5 @@ export const CHECKOUT_URL = comOrigem(CHECKOUT_BASE);
 export const INSTAGRAM_URL = "https://www.instagram.com/jovem_visiionarioo/";
 
 export const PRICE_PROMO = "R$ 297,00";
-export const PRICE_INSTALLMENTS = "12x de R$ 33,24";
+export const PRICE_INSTALLMENTS = "12x de R$ 33,16";
 export const PRICE_ORIGINAL = "R$ 697,00"; // só usado pelos componentes antigos do curso
