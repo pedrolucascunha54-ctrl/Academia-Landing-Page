@@ -63,7 +63,7 @@ const PLACAR = [
 const RECEBE = [
   { icone: Bot, t: "Robô SDR", d: "O robô que acha as empresas e conversa no WhatsApp por você, com limite diário e envio espaçado." },
   { icone: Wrench, t: "Construtor de Sites", d: "O agente que monta o site do cliente com IA pra você mandar a prévia antes de qualquer reunião." },
-  { icone: Sparkles, t: "Aulas: sites com IA e animações", d: "O passo a passo pra criar sites profissionais com IA, com animações que impressionam o cliente, mesmo começando do zero." },
+  { icone: Sparkles, t: "Curso completo de criação de sites", d: "Tudo que tinha no curso de sites: criar com IA, colocar animações, editar o site do jeito que o cliente pedir e publicar no ar com domínio." },
   { icone: GraduationCap, t: "Curso de uso", d: "Aulas mostrando como ligar, escolher o nicho, ajustar as mensagens e fechar a venda do site." },
   { icone: ShieldCheck, t: "Instalação com ajuda", d: "Eu te ajudo a instalar e deixar o robô rodando no seu computador." },
   { icone: Users, t: "Grupo de suporte", d: "Acesso ao grupo com os alunos e comigo pra tirar dúvida, mostrar a conversa e pedir ajuda pra fechar." },
@@ -84,6 +84,19 @@ const PRINTS = [
   { src: "/images/suporte-11.webp", alt: "Comprovante de Pix de R$800 recebido por um aluno" },
 ];
 
+const CURSO_SITES = [
+  "Criar o site do zero com IA, mesmo sem saber programar",
+  "Colocar animações que impressionam o cliente",
+  "Editar textos, fotos, cores e seções do site",
+  "Fazer as alterações que o cliente pedir depois da entrega",
+  "Subir o site no ar com hospedagem grátis",
+  "Ligar o domínio do cliente (.com.br ou .com)",
+  "Deixar o site pronto pro Google",
+  "Apresentar a prévia e fechar a venda",
+  "Biblioteca de prompts e modelos de sites",
+  "Scripts de prospecção, proposta, contrato e checklist de entrega",
+];
+
 const BONUS = [
   { icone: ShoppingBag, t: "Curso de E-commerce", d: "Como montar loja online pra vender também pra quem precisa de mais que um site." },
   { icone: Target, t: "Curso de Gestão de Tráfego", d: "Anúncios no Meta pra você oferecer tráfego junto com o site." },
@@ -101,7 +114,7 @@ const NAO_E = [
 ];
 
 const FAQ = [
-  { q: "Preciso saber programar?", a: "Não. Você recebe o robô pronto, as aulas de uso, as aulas de como criar sites com IA e animações e a minha ajuda na instalação." },
+  { q: "Preciso saber programar?", a: "Não. Você recebe o robô pronto, as aulas de uso, o curso completo de sites (criar com IA, editar e subir com domínio) e a minha ajuda na instalação." },
   {
     q: "O que eu preciso ter?",
     a: "Um computador (Mac ou Windows) com o Google Chrome, um número de WhatsApp só pro robô (o ideal é um chip separado com WhatsApp Business) e a sua assinatura do Claude.",
@@ -211,7 +224,7 @@ export default function RoboPage() {
                   animate={{ opacity: 1, y: 0 }}
                   className="inline-flex items-center gap-2 rounded-full border border-neon/30 bg-neon/10 px-4 py-1.5 font-mono-tech text-xs font-semibold text-neon"
                 >
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-neon" /> Robô SDR + Construtor + Aulas de sites com IA
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-neon" /> Robô SDR + Construtor + Curso completo de sites
                 </motion.p>
                 <motion.h1
                   initial={{ opacity: 0, y: 20 }}
@@ -382,7 +395,7 @@ export default function RoboPage() {
         {/* O QUE RECEBE */}
         <section className="border-y border-white/10 bg-[#0b0d0e] py-24">
           <Container>
-            <Titulo kicker="O que você recebe">Tudo pra ligar o robô e começar a prospectar.</Titulo>
+            <Titulo kicker="O que você recebe">O robô, os agentes e o curso completo de sites.</Titulo>
             <div className="mx-auto mt-14 grid max-w-5xl gap-5 sm:grid-cols-2">
               {RECEBE.map((r, k) => {
                 const Icone = r.icone;
@@ -397,6 +410,25 @@ export default function RoboPage() {
                 );
               })}
             </div>
+            <Reveal className="mx-auto mt-10 max-w-5xl">
+              <div className="glass rounded-2xl p-6 sm:p-8">
+                <div className="flex items-center gap-3">
+                  <Sparkles className="h-7 w-7 shrink-0 text-neon" />
+                  <h3 className="font-display text-2xl font-bold text-paper">Não é só o robô: no curso de sites você aprende</h3>
+                </div>
+                <p className="mt-2 text-muted">
+                  O mesmo conteúdo do curso de criação de sites, do zero até o site no ar com o domínio do cliente.
+                </p>
+                <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                  {CURSO_SITES.map((t) => (
+                    <li key={t} className="flex items-start gap-3 text-paper/90">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-neon" />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
             <Reveal className="mx-auto mt-10 max-w-5xl">
               <div className="flex gap-4 rounded-2xl border border-neon/40 bg-neon/10 p-6">
                 <Bot className="h-7 w-7 shrink-0 text-neon" />
