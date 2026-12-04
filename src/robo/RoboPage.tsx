@@ -16,6 +16,7 @@ import {
   Users,
   Wrench,
   XCircle,
+  Sparkles,
 } from "lucide-react";
 import Container from "../components/ui/Container";
 import Reveal from "../components/ui/Reveal";
@@ -62,6 +63,7 @@ const PLACAR = [
 const RECEBE = [
   { icone: Bot, t: "Robô SDR", d: "O robô que acha as empresas e conversa no WhatsApp por você, com limite diário e envio espaçado." },
   { icone: Wrench, t: "Construtor de Sites", d: "O agente que monta o site do cliente com IA pra você mandar a prévia antes de qualquer reunião." },
+  { icone: Sparkles, t: "Aulas: sites com IA e animações", d: "O passo a passo pra criar sites profissionais com IA, com animações que impressionam o cliente, mesmo começando do zero." },
   { icone: GraduationCap, t: "Curso de uso", d: "Aulas mostrando como ligar, escolher o nicho, ajustar as mensagens e fechar a venda do site." },
   { icone: ShieldCheck, t: "Instalação com ajuda", d: "Eu te ajudo a instalar e deixar o robô rodando no seu computador." },
   { icone: Users, t: "Grupo de suporte", d: "Acesso ao grupo com os alunos e comigo pra tirar dúvida, mostrar a conversa e pedir ajuda pra fechar." },
@@ -99,7 +101,7 @@ const NAO_E = [
 ];
 
 const FAQ = [
-  { q: "Preciso saber programar?", a: "Não. Você recebe o robô pronto, as aulas de uso e a minha ajuda na instalação." },
+  { q: "Preciso saber programar?", a: "Não. Você recebe o robô pronto, as aulas de uso, as aulas de como criar sites com IA e animações e a minha ajuda na instalação." },
   {
     q: "O que eu preciso ter?",
     a: "Um computador (Mac ou Windows) com o Google Chrome, um número de WhatsApp só pro robô (o ideal é um chip separado com WhatsApp Business) e a sua assinatura do Claude.",
@@ -209,7 +211,7 @@ export default function RoboPage() {
                   animate={{ opacity: 1, y: 0 }}
                   className="inline-flex items-center gap-2 rounded-full border border-neon/30 bg-neon/10 px-4 py-1.5 font-mono-tech text-xs font-semibold text-neon"
                 >
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-neon" /> Robô SDR + Construtor de Sites
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-neon" /> Robô SDR + Construtor + Aulas de sites com IA
                 </motion.p>
                 <motion.h1
                   initial={{ opacity: 0, y: 20 }}
