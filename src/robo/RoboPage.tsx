@@ -102,7 +102,15 @@ const FAQ = [
   { q: "Preciso saber programar?", a: "Não. Você recebe o robô pronto, as aulas de uso e a minha ajuda na instalação." },
   {
     q: "O que eu preciso ter?",
-    a: "Um computador (Mac ou Windows) com o Google Chrome, uma assinatura do Claude e um número de WhatsApp só pro robô. O ideal é um chip separado com WhatsApp Business.",
+    a: "Um computador (Mac ou Windows) com o Google Chrome, um número de WhatsApp só pro robô (o ideal é um chip separado com WhatsApp Business) e a sua assinatura do Claude.",
+  },
+  {
+    q: "Preciso pagar a assinatura do Claude?",
+    a: "Sim. O robô e os agentes funcionam com o Claude, então você precisa da sua própria assinatura (plano Pro ou superior), paga direto pra Anthropic. Ela é à parte e não está inclusa no valor do robô.",
+  },
+  {
+    q: "Tem outros agentes além do robô?",
+    a: "Sim. No checkout você pode adicionar o Agente Editor de Vídeos e o Agente Gestor de Tráfego, cada um com valor à parte. Eles também usam a sua assinatura do Claude.",
   },
   {
     q: "O robô garante que eu vou vender?",
@@ -244,6 +252,26 @@ export default function RoboPage() {
                 <RoboConsole />
               </motion.div>
             </div>
+            <motion.figure
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.35 }}
+              className="mx-auto mt-16 max-w-6xl"
+            >
+              <div className="glass glow-border overflow-hidden rounded-3xl">
+                <img
+                  src="/images/escritorio-agentes.jpg"
+                  alt="Meu escritório de agentes de IA, com o Chefe, o Assistente, o Editor de Vídeo, o Gestor de Anúncios e o Secretário trabalhando"
+                  width={1600}
+                  height={940}
+                  className="block h-auto w-full"
+                />
+              </div>
+              <figcaption className="mt-4 text-center text-sm text-muted">
+                <span className="font-semibold text-paper">Meu escritório de agentes de IA.</span> Cada mesa é um agente
+                trabalhando com o Claude. O robô vendedor é um deles.
+              </figcaption>
+            </motion.figure>
           </Container>
         </section>
 
@@ -367,6 +395,19 @@ export default function RoboPage() {
                 );
               })}
             </div>
+            <Reveal className="mx-auto mt-10 max-w-5xl">
+              <div className="flex gap-4 rounded-2xl border border-neon/40 bg-neon/10 p-6">
+                <Bot className="h-7 w-7 shrink-0 text-neon" />
+                <div>
+                  <h3 className="font-display text-xl font-bold text-paper">Importante: precisa da assinatura do Claude</h3>
+                  <p className="mt-1 text-muted">
+                    O robô e os agentes rodam com o Claude, a IA da Anthropic. Pra usar, você precisa ter a sua própria
+                    assinatura do Claude (plano Pro ou superior), paga direto pra Anthropic. Ela não está inclusa no
+                    valor do robô.
+                  </p>
+                </div>
+              </div>
+            </Reveal>
             <Reveal className="mx-auto mt-14 max-w-5xl">
               <p className="text-center font-mono-tech text-sm font-semibold text-neon">E de bônus</p>
               <div className="mt-6 grid gap-5 sm:grid-cols-2">
