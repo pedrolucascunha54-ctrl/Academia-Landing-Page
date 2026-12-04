@@ -1,0 +1,449 @@
+import { useState, type ReactNode } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  Bot,
+  CheckCircle2,
+  ChevronDown,
+  Globe,
+  GraduationCap,
+  Handshake,
+  MapPin,
+  MessageCircle,
+  ShieldCheck,
+  ShoppingBag,
+  Target,
+  Wrench,
+  XCircle,
+} from "lucide-react";
+import Container from "../components/ui/Container";
+import Reveal from "../components/ui/Reveal";
+import RoboConsole from "./RoboConsole";
+import { CHECKOUT_URL, INSTAGRAM_URL, PRICE_INSTALLMENTS, PRICE_PROMO } from "../lib/config";
+
+function Cta({ children = "QUERO O ROBÔ", className = "" }: { children?: string; className?: string }) {
+  return (
+    <a
+      href={CHECKOUT_URL}
+      className={`group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-neon to-violet px-7 py-4 text-sm font-bold text-[#0f1214] shadow-[0_0_35px_rgba(232,163,61,0.4)] transition-transform hover:scale-105 sm:text-base ${className}`}
+    >
+      {children}
+      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+    </a>
+  );
+}
+
+function Titulo({ kicker, children }: { kicker: string; children: ReactNode }) {
+  return (
+    <Reveal className="mx-auto max-w-3xl text-center">
+      <p className="font-mono-tech text-xs font-semibold text-neon sm:text-sm">{kicker}</p>
+      <h2 className="mt-3 font-display text-4xl font-bold leading-[1.05] text-paper sm:text-5xl">{children}</h2>
+    </Reveal>
+  );
+}
+
+const PASSOS = [
+  { icone: MapPin, t: "Caça", d: "Procura no Google Maps empresas com nota boa e sem site. Confere o domínio antes pra não chamar quem já tem." },
+  { icone: MessageCircle, t: "Conversa", d: "Chama no WhatsApp sozinho, com mensagens curtas que parecem de gente, e responde as dúvidas do roteiro." },
+  { icone: Globe, t: "Constrói", d: "Quando a pessoa se interessa, o Construtor de Sites monta o site da empresa com IA, com nome, fotos e serviços dela." },
+  { icone: Handshake, t: "Você fecha", d: "O cliente recebe a prévia do site dele pronto. Você só entra na conversa com quem já quer comprar." },
+];
+
+const PLACAR = [
+  { n: "184", l: "empresas abordadas" },
+  { n: "114", l: "responderam" },
+  { n: "8", l: "pediram a prévia" },
+  { n: "3", l: "sites vendidos" },
+];
+
+const RECEBE = [
+  { icone: Bot, t: "Robô SDR", d: "O robô que acha as empresas e conversa no WhatsApp por você, com limite diário e envio espaçado." },
+  { icone: Wrench, t: "Construtor de Sites", d: "O agente que monta o site do cliente com IA pra você mandar a prévia antes de qualquer reunião." },
+  { icone: GraduationCap, t: "Curso de uso", d: "Aulas mostrando como ligar, escolher o nicho, ajustar as mensagens e fechar a venda do site." },
+  { icone: ShieldCheck, t: "Instalação com ajuda", d: "Eu te ajudo a instalar e deixar o robô rodando no seu computador." },
+];
+
+const BONUS = [
+  { icone: ShoppingBag, t: "Curso de E-commerce", d: "Como montar loja online pra vender também pra quem precisa de mais que um site." },
+  { icone: Target, t: "Curso de Gestão de Tráfego", d: "Anúncios no Meta pra você oferecer tráfego junto com o site." },
+];
+
+const PRA_QUEM = [
+  "Quem já faz site e trava na hora de achar cliente",
+  "Quem quer começar a vender site e não sabe por onde prospectar",
+  "Agência pequena que quer prospectar sem contratar SDR",
+  "Quem cansou de mandar mensagem na mão o dia inteiro",
+];
+const NAO_E = [
+  "Quem procura dinheiro fácil sem conversar com cliente",
+  "Quem quer disparar milhares de mensagens por dia",
+];
+
+const FAQ = [
+  { q: "Preciso saber programar?", a: "Não. Você recebe o robô pronto, as aulas de uso e a minha ajuda na instalação." },
+  {
+    q: "O que eu preciso ter?",
+    a: "Um computador (Mac ou Windows) com o Google Chrome, uma assinatura do Claude e um número de WhatsApp só pro robô. O ideal é um chip separado com WhatsApp Business.",
+  },
+  {
+    q: "O robô garante que eu vou vender?",
+    a: "Não. Ele faz a parte pesada: achar as empresas, puxar conversa e montar a prévia do site. Fechar a venda depende de você. Os números desta página são do meu próprio robô.",
+  },
+  {
+    q: "Meu WhatsApp pode ser bloqueado?",
+    a: "O robô manda poucas mensagens por dia e com intervalo entre elas, justamente pra reduzir esse risco. Mesmo assim, use um número separado do seu pessoal.",
+  },
+  { q: "Os cursos de E-commerce e Tráfego são cobrados à parte?", a: "Não. Eles vêm de bônus junto com o robô." },
+  { q: "E se eu não gostar?", a: "Você tem 7 dias de garantia. Pediu dentro do prazo, recebe o valor de volta." },
+];
+
+function Pergunta({ q, a }: { q: string; a: string }) {
+  const [aberta, setAberta] = useState(false);
+  return (
+    <div className="border-b border-white/10">
+      <button
+        onClick={() => setAberta((v) => !v)}
+        className="flex w-full items-center justify-between gap-4 py-5 text-left text-base font-semibold text-paper sm:text-lg"
+        aria-expanded={aberta}
+      >
+        {q}
+        <ChevronDown className={`h-5 w-5 shrink-0 text-neon transition-transform ${aberta ? "rotate-180" : ""}`} />
+      </button>
+      {aberta && <p className="pb-5 text-muted">{a}</p>}
+    </div>
+  );
+}
+
+function Preco() {
+  return (
+    <div>
+      <p className="mt-1 font-display text-5xl font-extrabold leading-none text-paper sm:text-6xl">{PRICE_INSTALLMENTS}</p>
+      <p className="mt-2 text-muted">ou {PRICE_PROMO} à vista</p>
+    </div>
+  );
+}
+
+function Video({ src, poster, label }: { src: string; poster: string; label: string }) {
+  return (
+    <div className="glass glow-border relative mx-auto aspect-[9/16] w-full max-w-[340px] overflow-hidden rounded-3xl">
+      <video
+        src={src}
+        poster={poster}
+        controls
+        playsInline
+        preload="none"
+        aria-label={label}
+        className="h-full w-full object-cover"
+      />
+    </div>
+  );
+}
+
+export default function RoboPage() {
+  return (
+    <div className="pb-24 sm:pb-0">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0f1214]/85 backdrop-blur">
+        <Container className="flex h-16 items-center justify-between gap-4">
+          <a href="#inicio" className="flex items-center gap-2 font-display text-xl font-bold text-paper">
+            <Bot className="h-6 w-6 text-neon" /> Robô Vendedor de Sites
+          </a>
+          <a
+            href={CHECKOUT_URL}
+            className="hidden rounded-full bg-neon px-5 py-2.5 text-sm font-bold text-[#0f1214] sm:inline-flex"
+          >
+            Quero o robô
+          </a>
+        </Container>
+      </header>
+
+      <main>
+        {/* HERO */}
+        <section id="inicio" className="relative overflow-hidden pb-20 pt-14 sm:pt-20">
+          <div className="pointer-events-none absolute inset-0 -z-10">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(184,85,46,0.2),transparent_45%),radial-gradient(circle_at_85%_30%,rgba(232,163,61,0.18),transparent_42%)]" />
+            <div
+              className="absolute inset-0 opacity-[0.05]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
+                backgroundSize: "44px 44px",
+              }}
+            />
+          </div>
+          <Container>
+            <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
+              <div className="text-center lg:text-left">
+                <motion.p
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="inline-flex items-center gap-2 rounded-full border border-neon/30 bg-neon/10 px-4 py-1.5 font-mono-tech text-xs font-semibold text-neon"
+                >
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-neon" /> Robô SDR + Construtor de Sites
+                </motion.p>
+                <motion.h1
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 }}
+                  className="mt-6 font-display text-5xl font-bold leading-[1.02] text-paper sm:text-6xl lg:text-[4.2rem]"
+                >
+                  O robô que acha o cliente, monta o site dele e te entrega a conversa{" "}
+                  <span className="text-gradient">pronta pra fechar.</span>
+                </motion.h1>
+                <motion.p
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                  className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted lg:mx-0"
+                >
+                  Ele procura empresas sem site no Google Maps, chama no WhatsApp sozinho e, quando a pessoa responde,
+                  monta o site dela com IA. Você só entra pra fechar.
+                </motion.p>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="mt-9 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start"
+                >
+                  <Cta />
+                  <a href="#video" className="text-sm font-semibold text-paper underline decoration-neon/60 underline-offset-4">
+                    Ver o robô funcionando
+                  </a>
+                </motion.div>
+                <p className="mt-6 text-sm text-muted">
+                  <span className="font-semibold text-paper">{PRICE_INSTALLMENTS}</span> ou {PRICE_PROMO} à vista
+                </p>
+              </div>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8, delay: 0.15 }}
+              >
+                <RoboConsole />
+              </motion.div>
+            </div>
+          </Container>
+        </section>
+
+        {/* PROBLEMA */}
+        <section className="border-y border-white/10 bg-[#0b0d0e] py-20">
+          <Container>
+            <Titulo kicker="O problema de quem vende site">Fazer o site a IA já faz. O que trava é achar quem compra.</Titulo>
+            <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3">
+              {[
+                "Você passa o dia mandando mensagem na mão e quase ninguém responde.",
+                "Quando responde, pede pra ver um exemplo e a conversa esfria.",
+                "Enquanto prospecta, não sobra tempo pra fazer os sites que já vendeu.",
+              ].map((t, k) => (
+                <Reveal key={t} delay={k * 0.08} className="glass rounded-2xl p-6">
+                  <XCircle className="h-6 w-6 text-violet" />
+                  <p className="mt-4 text-paper">{t}</p>
+                </Reveal>
+              ))}
+            </div>
+          </Container>
+        </section>
+
+        {/* COMO FUNCIONA */}
+        <section id="como-funciona" className="py-24">
+          <Container>
+            <Titulo kicker="Como funciona">Dois agentes trabalhando juntos, do primeiro “oi” ao site pronto.</Titulo>
+            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {PASSOS.map((p, k) => {
+                const Icone = p.icone;
+                return (
+                  <Reveal key={p.t} delay={k * 0.08} className="glass relative rounded-2xl p-6">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-neon/15">
+                      <Icone className="h-6 w-6 text-neon" />
+                    </div>
+                    <h3 className="mt-5 font-display text-3xl font-bold text-paper">{p.t}</h3>
+                    <p className="mt-2 text-muted">{p.d}</p>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </Container>
+        </section>
+
+        {/* VIDEO */}
+        <section id="video" className="bg-[#0b0d0e] py-24">
+          <Container>
+            <div className="grid items-center gap-12 lg:grid-cols-2">
+              <Reveal>
+                <p className="font-mono-tech text-sm font-semibold text-neon">Veja de verdade</p>
+                <h2 className="mt-3 font-display text-4xl font-bold leading-[1.05] text-paper sm:text-5xl">
+                  Esse é o meu robô rodando no meu WhatsApp.
+                </h2>
+                <p className="mt-5 max-w-lg text-lg text-muted">
+                  Gravei a tela enquanto ele achava as empresas, mandava as mensagens e respondia quem chamou de volta. É
+                  exatamente isso que você vai ter instalado.
+                </p>
+                <div className="mt-8">
+                  <Cta />
+                </div>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <Video
+                  src="/videos/robo-apresentacao.mp4"
+                  poster="/images/robo-apresentacao-poster.jpg"
+                  label="Robô SDR trabalhando no WhatsApp"
+                />
+              </Reveal>
+            </div>
+          </Container>
+        </section>
+
+        {/* PLACAR */}
+        <section className="py-24">
+          <Container>
+            <Titulo kicker="Placar real do meu robô">17 dias rodando sozinho.</Titulo>
+            <div className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-4 lg:grid-cols-4">
+              {PLACAR.map((p, k) => (
+                <Reveal key={p.l} delay={k * 0.08} className="glass rounded-2xl p-6 text-center">
+                  <p className="font-display text-6xl font-extrabold leading-none text-neon">{p.n}</p>
+                  <p className="mt-2 text-sm text-paper">{p.l}</p>
+                </Reveal>
+              ))}
+            </div>
+            <div className="mt-12">
+              <Video src="/videos/robo-placar.mp4" poster="/images/robo-placar-poster.jpg" label="Placar de 17 dias do robô" />
+            </div>
+            <p className="mx-auto mt-6 max-w-xl text-center text-sm text-muted">
+              Resultado do meu robô, no meu número. O seu depende do nicho, da cidade e de como você conduz a conversa.
+            </p>
+          </Container>
+        </section>
+
+        {/* O QUE RECEBE */}
+        <section className="border-y border-white/10 bg-[#0b0d0e] py-24">
+          <Container>
+            <Titulo kicker="O que você recebe">Tudo pra ligar o robô e começar a prospectar.</Titulo>
+            <div className="mx-auto mt-14 grid max-w-5xl gap-5 sm:grid-cols-2">
+              {RECEBE.map((r, k) => {
+                const Icone = r.icone;
+                return (
+                  <Reveal key={r.t} delay={k * 0.06} className="glass flex gap-5 rounded-2xl p-6">
+                    <Icone className="h-8 w-8 shrink-0 text-neon" />
+                    <div>
+                      <h3 className="font-display text-2xl font-bold text-paper">{r.t}</h3>
+                      <p className="mt-1 text-muted">{r.d}</p>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+            <Reveal className="mx-auto mt-14 max-w-5xl">
+              <p className="text-center font-mono-tech text-sm font-semibold text-neon">E de bônus</p>
+              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                {BONUS.map((b) => {
+                  const Icone = b.icone;
+                  return (
+                    <div key={b.t} className="flex gap-5 rounded-2xl border border-dashed border-neon/40 p-6">
+                      <Icone className="h-8 w-8 shrink-0 text-violet" />
+                      <div>
+                        <h3 className="font-display text-2xl font-bold text-paper">{b.t}</h3>
+                        <p className="mt-1 text-muted">{b.d}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </Reveal>
+          </Container>
+        </section>
+
+        {/* PARA QUEM */}
+        <section className="py-24">
+          <Container>
+            <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[1.4fr_1fr]">
+              <Reveal className="glass rounded-2xl p-8">
+                <h2 className="font-display text-3xl font-bold text-paper">É pra você se</h2>
+                <ul className="mt-6 space-y-4">
+                  {PRA_QUEM.map((t) => (
+                    <li key={t} className="flex gap-3 text-paper">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-neon" /> {t}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+              <Reveal delay={0.1} className="rounded-2xl border border-white/10 p-8">
+                <h2 className="font-display text-3xl font-bold text-paper">Não é pra</h2>
+                <ul className="mt-6 space-y-4">
+                  {NAO_E.map((t) => (
+                    <li key={t} className="flex gap-3 text-muted">
+                      <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-violet" /> {t}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </div>
+          </Container>
+        </section>
+
+        {/* OFERTA */}
+        <section id="oferta" className="relative overflow-hidden bg-[#0b0d0e] py-24">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(232,163,61,0.16),transparent_55%)]" />
+          <Container className="relative">
+            <Reveal className="glass glow-border mx-auto max-w-2xl rounded-3xl p-8 text-center sm:p-12">
+              <p className="font-mono-tech text-sm font-semibold text-neon">Robô Vendedor de Sites</p>
+              <ul className="mx-auto mt-6 max-w-sm space-y-2.5 text-left">
+                {[...RECEBE.map((r) => r.t), ...BONUS.map((b) => `Bônus: ${b.t}`)].map((t) => (
+                  <li key={t} className="flex gap-3 text-paper">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-neon" /> {t}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8">
+                <Preco />
+              </div>
+              <Cta className="mt-8 w-full sm:w-auto" />
+              <p className="mt-5 flex items-center justify-center gap-2 text-sm text-muted">
+                <ShieldCheck className="h-4 w-4 text-neon" /> 7 dias de garantia. Pagamento seguro pela Cakto.
+              </p>
+            </Reveal>
+          </Container>
+        </section>
+
+        {/* FAQ */}
+        <section className="py-24">
+          <Container>
+            <Titulo kicker="Dúvidas">Perguntas frequentes</Titulo>
+            <div className="mx-auto mt-10 max-w-3xl">
+              {FAQ.map((f) => (
+                <Pergunta key={f.q} q={f.q} a={f.a} />
+              ))}
+            </div>
+          </Container>
+        </section>
+
+        {/* CTA FINAL */}
+        <section className="border-t border-white/10 py-20">
+          <Container className="text-center">
+            <h2 className="mx-auto max-w-3xl font-display text-4xl font-bold leading-[1.05] text-paper sm:text-5xl">
+              Enquanto você dorme, ele já está achando o próximo cliente.
+            </h2>
+            <Cta className="mt-9" />
+          </Container>
+        </section>
+      </main>
+
+      <footer className="border-t border-white/10 py-10 text-center text-sm text-muted">
+        <Container>
+          <p>Robô Vendedor de Sites · <a href={INSTAGRAM_URL} className="underline">Instagram</a></p>
+          <p className="mt-2">Resultados variam. Não há garantia de vendas.</p>
+        </Container>
+      </footer>
+
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0f1214]/95 p-3 backdrop-blur sm:hidden">
+        <a
+          href={CHECKOUT_URL}
+          className="flex items-center justify-between rounded-full bg-gradient-to-r from-neon to-violet px-5 py-3 text-[#0f1214]"
+        >
+          <span className="text-sm font-extrabold">{PRICE_INSTALLMENTS}</span>
+          <span className="flex items-center gap-1 text-sm font-bold">
+            QUERO O ROBÔ <ArrowRight className="h-4 w-4" />
+          </span>
+        </a>
+      </div>
+    </div>
+  );
+}
