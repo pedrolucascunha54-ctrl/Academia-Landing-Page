@@ -21,6 +21,7 @@ import {
 import Container from "../components/ui/Container";
 import Reveal from "../components/ui/Reveal";
 import RoboConsole from "./RoboConsole";
+import VslPlayer from "./VslPlayer";
 import ScrollCarousel from "../components/ui/ScrollCarousel";
 import ImageCard from "../components/ui/ImageCard";
 import { CHECKOUT_URL, INSTAGRAM_URL, PRICE_INSTALLMENTS, PRICE_PROMO } from "../lib/config";
@@ -47,7 +48,7 @@ function Titulo({ kicker, children }: { kicker: string; children: ReactNode }) {
 }
 
 const PASSOS = [
-  { icone: MapPin, t: "Caça", d: "Procura no Google Maps empresas com nota boa e sem site. Confere o domínio antes pra não chamar quem já tem." },
+  { icone: MapPin, t: "Caça", d: "Acha na Biblioteca de Anúncios da Meta quem paga anúncio e não tem site, e no Google Maps empresas com nota boa e sem site. Confere o domínio antes pra não chamar quem já tem." },
   { icone: MessageCircle, t: "Conversa", d: "Chama no WhatsApp sozinho, com mensagens curtas que parecem de gente, e responde as dúvidas do roteiro." },
   { icone: Globe, t: "Constrói", d: "Quando a pessoa se interessa, o Construtor de Sites monta o site da empresa com IA, com nome, fotos e serviços dela." },
   { icone: Handshake, t: "Você fecha", d: "O cliente recebe a prévia do site dele pronto. Você só entra na conversa com quem já quer comprar." },
@@ -217,8 +218,8 @@ export default function RoboPage() {
             />
           </div>
           <Container>
-            <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
-              <div className="text-center lg:text-left">
+            <div className="grid items-center gap-x-14 gap-y-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-y-6">
+              <div className="text-center lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left">
                 <motion.p
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -235,14 +236,25 @@ export default function RoboPage() {
                   O robô que acha o cliente, monta o site dele e te entrega a conversa{" "}
                   <span className="text-gradient">pronta pra fechar.</span>
                 </motion.h1>
+              </div>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8, delay: 0.15 }}
+                className="lg:col-start-2 lg:row-span-2 lg:row-start-1"
+              >
+                <VslPlayer src="/videos/robo-vsl.mp4" poster="/images/robo-vsl-poster.jpg" />
+              </motion.div>
+              <div className="text-center lg:col-start-1 lg:row-start-2 lg:self-start lg:text-left">
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
-                  className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted lg:mx-0"
+                  className="mx-auto max-w-xl text-lg leading-relaxed text-muted lg:mx-0"
                 >
-                  Ele procura empresas sem site no Google Maps, chama no WhatsApp sozinho e, quando a pessoa responde,
-                  monta o site dela com IA. Você só entra pra fechar.
+                  Ele procura quem anuncia no Instagram e não tem site (direto na Biblioteca de Anúncios da Meta) e
+                  empresas sem site no Google Maps, chama no WhatsApp sozinho e, quando a pessoa responde, monta o site
+                  dela com IA. Você só entra pra fechar.
                 </motion.p>
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -259,13 +271,6 @@ export default function RoboPage() {
                   <span className="font-semibold text-paper">{PRICE_INSTALLMENTS}</span> ou {PRICE_PROMO} à vista
                 </p>
               </div>
-              <motion.div
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.15 }}
-              >
-                <RoboConsole />
-              </motion.div>
             </div>
             <motion.figure
               initial={{ opacity: 0, y: 30 }}
@@ -327,6 +332,9 @@ export default function RoboPage() {
                 );
               })}
             </div>
+            <Reveal delay={0.1} className="mx-auto mt-14 max-w-xl">
+              <RoboConsole />
+            </Reveal>
           </Container>
         </section>
 
