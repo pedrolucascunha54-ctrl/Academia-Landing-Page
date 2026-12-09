@@ -24,12 +24,15 @@ import RoboConsole from "./RoboConsole";
 import VslPlayer from "./VslPlayer";
 import ScrollCarousel from "../components/ui/ScrollCarousel";
 import ImageCard from "../components/ui/ImageCard";
-import { CHECKOUT_URL, INSTAGRAM_URL, PRICE_INSTALLMENTS, PRICE_PROMO } from "../lib/config";
+import { INSTAGRAM_URL, PLANOS } from "../lib/config";
+
+const IR_PLANOS = "#planos";
+const A_PARTIR = "Planos a partir de R$ 97 por mês";
 
 function Cta({ children = "QUERO O ROBÔ", className = "" }: { children?: string; className?: string }) {
   return (
     <a
-      href={CHECKOUT_URL}
+      href={IR_PLANOS}
       className={`group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-neon to-violet px-7 py-4 text-sm font-bold text-[#0f1214] shadow-[0_0_35px_rgba(232,163,61,0.4)] transition-transform hover:scale-105 sm:text-base ${className}`}
     >
       {children}
@@ -66,7 +69,8 @@ const RECEBE = [
   { icone: Wrench, t: "Construtor de Sites", d: "O agente que monta o site do cliente com IA pra você mandar a prévia antes de qualquer reunião." },
   { icone: Sparkles, t: "Curso completo de criação de sites", d: "Tudo que tinha no curso de sites: criar com IA, colocar animações, editar o site do jeito que o cliente pedir e publicar no ar com domínio." },
   { icone: GraduationCap, t: "Curso de uso", d: "Aulas mostrando como ligar, escolher o nicho, ajustar as mensagens e fechar a venda do site." },
-  { icone: ShieldCheck, t: "Instalação com ajuda", d: "Eu te ajudo a instalar e deixar o robô rodando no seu computador." },
+  { icone: Target, t: "Treine o seu robô", d: "Escolha o nicho e a cidade, conte a sua ideia e o robô monta as mensagens. Já vem com modelos prontos por nicho (estética, dentista, restaurante, advogado e outros) pra você editar do seu jeito." },
+  { icone: ShieldCheck, t: "Atualizações todo mês", d: "O robô e o curso recebem melhorias e aulas novas enquanto você for assinante." },
   { icone: Users, t: "Grupo de suporte", d: "Acesso ao grupo com os alunos e comigo pra tirar dúvida, mostrar a conversa e pedir ajuda pra fechar." },
 ];
 
@@ -118,15 +122,31 @@ const FAQ = [
   { q: "Preciso saber programar?", a: "Não. Você recebe o robô pronto, as aulas de uso, o curso completo de sites (criar com IA, editar e subir com domínio) e a minha ajuda na instalação." },
   {
     q: "O que eu preciso ter?",
-    a: "Um computador (Mac ou Windows) com o Google Chrome, um número de WhatsApp só pro robô (o ideal é um chip separado com WhatsApp Business) e a sua assinatura do Claude.",
+    a: "Um número de WhatsApp só pro robô (o ideal é um chip separado com WhatsApp Business). No plano Completo é só isso: você usa pelo painel online. No plano Com o seu Claude, também precisa de um computador (Mac ou Windows) com o Google Chrome e a sua assinatura do Claude.",
   },
   {
     q: "Preciso pagar a assinatura do Claude?",
-    a: "Sim. O robô e os agentes funcionam com o Claude, então você precisa da sua própria assinatura (plano Pro ou superior), paga direto pra Anthropic. Ela é à parte e não está inclusa no valor do robô.",
+    a: "No plano Completo, não: a IA já vem inclusa nos R$ 197. No plano Com o seu Claude, sim: o robô usa a sua assinatura (Pro ou Max), paga direto pra Anthropic, e por isso o plano custa R$ 97.",
+  },
+  {
+    q: "Quantas prévias de site eu posso fazer?",
+    a: "No plano Completo são 10 prévias por mês, e se precisar de mais você compra um pacote extra de 10 por R$ 47. No plano Com o seu Claude, depende do limite do seu plano Claude. E com o curso de sites você também aprende a montar sites com IA por conta própria.",
+  },
+  {
+    q: "Quantas empresas o robô chama por dia?",
+    a: "O recomendado é de 25 a 50 por dia em cada número de WhatsApp, com intervalo entre as mensagens, pra proteger o seu número. Vale pros dois planos.",
+  },
+  {
+    q: "Consigo escolher o nicho e mudar as mensagens?",
+    a: "Sim. Antes de ligar, você treina o seu robô: escolhe o nicho e a cidade, conta a sua ideia e ele monta as mensagens. Já vem com modelos prontos por nicho pra você editar como quiser.",
+  },
+  {
+    q: "Posso cancelar?",
+    a: "Pode, quando quiser, direto na Cakto. Ao cancelar, o acesso ao robô e às aulas novas termina no fim do mês já pago.",
   },
   {
     q: "Tem outros agentes além do robô?",
-    a: "Sim. No checkout você pode adicionar o Agente Editor de Vídeos e o Agente Gestor de Tráfego, cada um com valor à parte. Eles também usam a sua assinatura do Claude.",
+    a: "Sim. No checkout você pode adicionar o Agente Editor de Vídeos e o Agente Gestor de Tráfego, cada um com valor à parte.",
   },
   {
     q: "O robô garante que eu vou vender?",
@@ -138,9 +158,9 @@ const FAQ = [
   },
   {
     q: "Vou ter suporte depois de comprar?",
-    a: "Sim. Você entra no grupo de suporte com os alunos e comigo, além da minha ajuda na instalação do robô.",
+    a: "Sim. Você entra no grupo de suporte com os alunos e comigo, além da minha ajuda pra deixar o robô rodando.",
   },
-  { q: "Os cursos de E-commerce e Tráfego são cobrados à parte?", a: "Não. Eles vêm de bônus junto com o robô." },
+  { q: "Os cursos de E-commerce e Tráfego são cobrados à parte?", a: "Não. Eles vêm de bônus nos dois planos." },
   { q: "E se eu não gostar?", a: "Você tem 7 dias de garantia. Pediu dentro do prazo, recebe o valor de volta." },
 ];
 
@@ -157,15 +177,6 @@ function Pergunta({ q, a }: { q: string; a: string }) {
         <ChevronDown className={`h-5 w-5 shrink-0 text-neon transition-transform ${aberta ? "rotate-180" : ""}`} />
       </button>
       {aberta && <p className="pb-5 text-muted">{a}</p>}
-    </div>
-  );
-}
-
-function Preco() {
-  return (
-    <div>
-      <p className="mt-1 font-display text-5xl font-extrabold leading-none text-paper sm:text-6xl">{PRICE_INSTALLMENTS}</p>
-      <p className="mt-2 text-muted">ou {PRICE_PROMO} à vista</p>
     </div>
   );
 }
@@ -195,7 +206,7 @@ export default function RoboPage() {
             <Bot className="h-6 w-6 text-neon" /> Robô Vendedor de Sites
           </a>
           <a
-            href={CHECKOUT_URL}
+            href={IR_PLANOS}
             className="hidden rounded-full bg-neon px-5 py-2.5 text-sm font-bold text-[#0f1214] sm:inline-flex"
           >
             Quero o robô
@@ -268,7 +279,7 @@ export default function RoboPage() {
                   </a>
                 </motion.div>
                 <p className="mt-6 text-sm text-muted">
-                  <span className="font-semibold text-paper">{PRICE_INSTALLMENTS}</span> ou {PRICE_PROMO} à vista
+                  <span className="font-semibold text-paper">{A_PARTIR}</span>. Cancele quando quiser.
                 </p>
               </div>
             </div>
@@ -441,11 +452,11 @@ export default function RoboPage() {
               <div className="flex gap-4 rounded-2xl border border-neon/40 bg-neon/10 p-6">
                 <Bot className="h-7 w-7 shrink-0 text-neon" />
                 <div>
-                  <h3 className="font-display text-xl font-bold text-paper">Importante: precisa da assinatura do Claude</h3>
+                  <h3 className="font-display text-xl font-bold text-paper">Tem ou não tem Claude? Tem plano pros dois</h3>
                   <p className="mt-1 text-muted">
-                    O robô e os agentes rodam com o Claude, a IA da Anthropic. Pra usar, você precisa ter a sua própria
-                    assinatura do Claude (plano Pro ou superior), paga direto pra Anthropic. Ela não está inclusa no
-                    valor do robô.
+                    O robô funciona com o Claude, a IA da Anthropic. No plano Completo a IA já vem inclusa e você usa
+                    pelo painel online, sem conta no Claude. Se você já paga o Claude Pro ou Max, o plano Com o seu
+                    Claude sai mais barato e o robô roda no seu computador.
                   </p>
                 </div>
               </div>
@@ -498,27 +509,51 @@ export default function RoboPage() {
           </Container>
         </section>
 
-        {/* OFERTA */}
-        <section id="oferta" className="relative overflow-hidden bg-[#0b0d0e] py-24">
+        {/* PLANOS */}
+        <section id="planos" className="relative overflow-hidden bg-[#0b0d0e] py-24">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(232,163,61,0.16),transparent_55%)]" />
           <Container className="relative">
-            <Reveal className="glass glow-border mx-auto max-w-2xl rounded-3xl p-8 text-center sm:p-12">
-              <p className="font-mono-tech text-sm font-semibold text-neon">Robô Vendedor de Sites</p>
-              <ul className="mx-auto mt-6 max-w-sm space-y-2.5 text-left">
-                {[...RECEBE.map((r) => r.t), ...BONUS.map((b) => `Bônus: ${b.t}`)].map((t) => (
-                  <li key={t} className="flex gap-3 text-paper">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-neon" /> {t}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8">
-                <Preco />
-              </div>
-              <Cta className="mt-8 w-full sm:w-auto" />
-              <p className="mt-5 flex items-center justify-center gap-2 text-sm text-muted">
-                <ShieldCheck className="h-4 w-4 text-neon" /> 7 dias de garantia. Pagamento seguro pela Cakto.
-              </p>
-            </Reveal>
+            <Titulo kicker="Planos">Escolha o seu plano</Titulo>
+            <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
+              {PLANOS.map((p, k) => (
+                <Reveal
+                  key={p.id}
+                  delay={k * 0.08}
+                  className={`relative flex flex-col rounded-3xl p-8 sm:p-10 ${p.destaque ? "glass glow-border" : "border border-white/15"}`}
+                >
+                  {p.destaque && (
+                    <span className="absolute -top-3 left-8 rounded-full bg-neon px-3 py-1 text-xs font-bold text-[#0f1214]">
+                      Mais fácil de usar
+                    </span>
+                  )}
+                  <p className="font-mono-tech text-sm font-semibold text-neon">Plano {p.nome}</p>
+                  <p className="mt-4 font-display text-5xl font-extrabold leading-none text-paper sm:text-6xl">
+                    {p.preco}
+                    <span className="text-xl font-semibold text-muted"> por mês</span>
+                  </p>
+                  <p className="mt-4 text-muted">{p.resumo}</p>
+                  <ul className="mt-6 flex-1 space-y-2.5 text-left">
+                    {p.itens.map((t) => (
+                      <li key={t} className="flex gap-3 text-paper">
+                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-neon" /> {t}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={p.checkout}
+                    className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-sm font-bold sm:text-base ${p.destaque ? "bg-gradient-to-r from-neon to-violet text-[#0f1214]" : "border border-neon/60 text-paper"}`}
+                  >
+                    Assinar o {p.nome} <ArrowRight className="h-4 w-4" />
+                  </a>
+                </Reveal>
+              ))}
+            </div>
+            <p className="mt-8 flex items-center justify-center gap-2 text-center text-sm text-muted">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-neon" /> 7 dias de garantia. Cancele quando quiser. Pagamento seguro pela Cakto.
+            </p>
+            <p className="mt-3 text-center text-sm text-muted">
+              Bônus nos dois planos: {BONUS.map((b) => b.t).join(" e ")}.
+            </p>
           </Container>
         </section>
 
@@ -554,12 +589,12 @@ export default function RoboPage() {
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0f1214]/95 p-3 backdrop-blur sm:hidden">
         <a
-          href={CHECKOUT_URL}
+          href={IR_PLANOS}
           className="flex items-center justify-between rounded-full bg-gradient-to-r from-neon to-violet px-5 py-3 text-[#0f1214]"
         >
-          <span className="text-sm font-extrabold">{PRICE_INSTALLMENTS}</span>
+          <span className="text-sm font-extrabold">A partir de R$ 97/mês</span>
           <span className="flex items-center gap-1 text-sm font-bold">
-            QUERO O ROBÔ <ArrowRight className="h-4 w-4" />
+            VER PLANOS <ArrowRight className="h-4 w-4" />
           </span>
         </a>
       </div>

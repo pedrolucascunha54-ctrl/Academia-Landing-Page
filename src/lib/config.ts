@@ -26,3 +26,49 @@ export const INSTAGRAM_URL = "https://www.instagram.com/jovem_visiionarioo/";
 export const PRICE_PROMO = "R$ 197,00";
 export const PRICE_INSTALLMENTS = "12x de R$ 21,99";
 export const PRICE_ORIGINAL = "R$ 697,00"; // só usado pelos componentes antigos do curso
+
+// ASSINATURA (prévia, 09/12): 2 planos mensais. Os checkouts de assinatura ainda não
+// existem na Cakto: até lá os botões levam pra seção #planos.
+export type Plano = {
+  id: "completo" | "seu-claude";
+  nome: string;
+  preco: string; // valor por mês
+  resumo: string;
+  itens: string[];
+  checkout: string;
+  destaque?: boolean;
+};
+
+export const PLANOS: Plano[] = [
+  {
+    id: "completo",
+    nome: "Completo",
+    preco: "R$ 197",
+    resumo: "Entra no painel online, conecta o WhatsApp e usa. A IA já vem inclusa.",
+    itens: [
+      "Painel online: funciona de qualquer computador ou celular",
+      "IA inclusa: não precisa ter conta no Claude",
+      "10 prévias de site por mês (pacote extra de 10 por R$\u00a047)",
+      "Robô SDR: acha as empresas e conversa no WhatsApp",
+      "Curso completo de criação de sites com IA, com aulas novas todo mês",
+      "Grupo de suporte comigo",
+    ],
+    checkout: "#planos",
+    destaque: true,
+  },
+  {
+    id: "seu-claude",
+    nome: "Com o seu Claude",
+    preco: "R$ 97",
+    resumo: "Pra quem já tem o plano Claude Pro ou Max. O robô roda no seu computador.",
+    itens: [
+      "Roda no seu computador (Mac ou Windows)",
+      "Usa a sua assinatura do Claude, paga direto pra Anthropic",
+      "Prévias de site de acordo com o limite do seu plano Claude",
+      "Robô SDR: acha as empresas e conversa no WhatsApp",
+      "Curso completo de criação de sites com IA, com aulas novas todo mês",
+      "Grupo de suporte comigo",
+    ],
+    checkout: "#planos",
+  },
+];
