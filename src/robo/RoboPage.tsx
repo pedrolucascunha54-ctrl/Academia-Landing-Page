@@ -549,7 +549,7 @@ export default function RoboPage() {
                     href={p.checkout}
                     className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-sm font-bold sm:text-base ${p.destaque ? "bg-gradient-to-r from-neon to-violet text-[#0f1214]" : "border border-neon/60 text-paper"}`}
                   >
-                    Assinar o {p.nome} <ArrowRight className="h-4 w-4" />
+                    Assinar por {p.preco}/mês <ArrowRight className="h-4 w-4" />
                   </a>
                 </Reveal>
               ))}
