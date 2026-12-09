@@ -30,7 +30,7 @@ export const PRICE_ORIGINAL = "R$ 697,00"; // só usado pelos componentes antigo
 // ASSINATURA (prévia, 09/12): 2 planos mensais. Os checkouts de assinatura ainda não
 // existem na Cakto: até lá os botões levam pra seção #planos.
 export type Plano = {
-  id: "completo" | "seu-claude";
+  id: "completo" | "sua-ia";
   nome: string;
   preco: string; // valor por mês
   resumo: string;
@@ -48,7 +48,7 @@ export const PLANOS: Plano[] = [
     itens: [
       "Painel online: funciona de qualquer computador ou celular",
       "IA inclusa: não precisa ter conta no Claude",
-      "10 prévias de site por mês (pacote extra de 10 por R$\u00a047)",
+      "10 prévias de site por mês (2 nos primeiros 7 dias; pacote extra de 10 por R$\u00a047)",
       "Robô SDR: acha as empresas e conversa no WhatsApp",
       "Curso completo de criação de sites com IA, com aulas novas todo mês",
       "Grupo de suporte comigo",
@@ -57,14 +57,14 @@ export const PLANOS: Plano[] = [
     destaque: true,
   },
   {
-    id: "seu-claude",
-    nome: "Com o seu Claude",
+    id: "sua-ia",
+    nome: "Robô SDR com a sua IA",
     preco: "R$ 97",
-    resumo: "Pra quem já tem o plano Claude Pro ou Max. O robô roda no seu computador.",
+    resumo: "Você conecta a sua própria IA e paga direto pra Anthropic só o que usar.",
     itens: [
-      "Roda no seu computador (Mac ou Windows)",
-      "Usa a sua assinatura do Claude, paga direto pra Anthropic",
-      "Prévias de site de acordo com o limite do seu plano Claude",
+      "Painel online: cole a sua chave de API da Anthropic e pronto",
+      "Ou use o seu Claude Pro ou Max no seu computador",
+      "Prévias de site sem limite do robô: você paga só o que usar na sua conta",
       "Robô SDR: acha as empresas e conversa no WhatsApp",
       "Curso completo de criação de sites com IA, com aulas novas todo mês",
       "Grupo de suporte comigo",

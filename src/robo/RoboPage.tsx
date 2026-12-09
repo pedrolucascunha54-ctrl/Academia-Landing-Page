@@ -122,15 +122,15 @@ const FAQ = [
   { q: "Preciso saber programar?", a: "Não. Você recebe o robô pronto, as aulas de uso, o curso completo de sites (criar com IA, editar e subir com domínio) e a minha ajuda na instalação." },
   {
     q: "O que eu preciso ter?",
-    a: "Um número de WhatsApp só pro robô (o ideal é um chip separado com WhatsApp Business). No plano Completo é só isso: você usa pelo painel online. No plano Com o seu Claude, também precisa de um computador (Mac ou Windows) com o Google Chrome e a sua assinatura do Claude.",
+    a: "Um número de WhatsApp só pro robô (o ideal é um chip separado com WhatsApp Business). Nos dois planos você usa pelo painel online. No plano Robô SDR com a sua IA, também precisa de uma chave de API da Anthropic com créditos (ou o seu Claude Pro ou Max, aí o robô roda no seu computador).",
   },
   {
     q: "Preciso pagar a assinatura do Claude?",
-    a: "No plano Completo, não: a IA já vem inclusa nos R$ 197. No plano Com o seu Claude, sim: o robô usa a sua assinatura (Pro ou Max), paga direto pra Anthropic, e por isso o plano custa R$ 97.",
+    a: "No plano Completo, não: a IA já vem inclusa nos R$ 197. No plano Robô SDR com a sua IA, você paga a IA direto pra Anthropic, só o que usar (chave de API ou o seu Claude Pro ou Max), e por isso o plano custa R$ 97.",
   },
   {
     q: "Quantas prévias de site eu posso fazer?",
-    a: "No plano Completo são 10 prévias por mês, e se precisar de mais você compra um pacote extra de 10 por R$ 47. No plano Com o seu Claude, depende do limite do seu plano Claude. E com o curso de sites você também aprende a montar sites com IA por conta própria.",
+    a: "No plano Completo são 10 prévias por mês (2 liberadas nos primeiros 7 dias e as outras 8 depois), e se precisar de mais você compra um pacote extra de 10 por R$ 47. No plano Robô SDR com a sua IA, não tem limite do robô: cada prévia gasta da sua conta na Anthropic. E com o curso de sites você também aprende a montar sites com IA por conta própria.",
   },
   {
     q: "Quantas empresas o robô chama por dia?",
@@ -455,8 +455,8 @@ export default function RoboPage() {
                   <h3 className="font-display text-xl font-bold text-paper">Tem ou não tem Claude? Tem plano pros dois</h3>
                   <p className="mt-1 text-muted">
                     O robô funciona com o Claude, a IA da Anthropic. No plano Completo a IA já vem inclusa e você usa
-                    pelo painel online, sem conta no Claude. Se você já paga o Claude Pro ou Max, o plano Com o seu
-                    Claude sai mais barato e o robô roda no seu computador.
+                    pelo painel online, sem conta no Claude. Se preferir pagar a IA direto pra Anthropic, só o que usar, o
+                    plano Robô SDR com a sua IA sai por R$ 97: você cola a sua chave no painel ou usa o seu Claude Pro ou Max.
                   </p>
                 </div>
               </div>
