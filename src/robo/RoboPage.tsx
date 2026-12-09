@@ -122,11 +122,11 @@ const FAQ = [
   { q: "Preciso saber programar?", a: "Não. Você recebe o robô pronto, as aulas de uso, o curso completo de sites (criar com IA, editar e subir com domínio) e a minha ajuda na instalação." },
   {
     q: "O que eu preciso ter?",
-    a: "Um número de WhatsApp só pro robô (o ideal é um chip separado com WhatsApp Business). Nos dois planos você usa pelo painel online. No plano Robô SDR com a sua IA, também precisa de uma chave de API da Anthropic com créditos (ou o seu Claude Pro ou Max, aí o robô roda no seu computador).",
+    a: "Um número de WhatsApp só pro robô (o ideal é um chip separado com WhatsApp Business). Nos dois planos você usa pelo painel online. No plano Robô SDR com a sua IA, também precisa de uma chave de API da Anthropic com créditos. Não precisa instalar nada.",
   },
   {
     q: "Preciso pagar a assinatura do Claude?",
-    a: "No plano Completo, não: a IA já vem inclusa nos R$ 197. No plano Robô SDR com a sua IA, você paga a IA direto pra Anthropic, só o que usar (chave de API ou o seu Claude Pro ou Max), e por isso o plano custa R$ 97.",
+    a: "No plano Completo, não: a IA já vem inclusa nos R$ 197. No plano Robô SDR com a sua IA, você paga a IA direto pra Anthropic, só o que usar, pela sua chave de API, e por isso o plano custa R$ 97.",
   },
   {
     q: "Quantas prévias de site eu posso fazer?",
@@ -142,7 +142,7 @@ const FAQ = [
   },
   {
     q: "Posso cancelar?",
-    a: "Pode, quando quiser, direto na Cakto. Ao cancelar, o acesso ao robô e às aulas novas termina no fim do mês já pago.",
+    a: "Pode, quando quiser, direto na Cakto. Ao cancelar, o acesso ao painel, ao robô e às aulas termina no fim do mês já pago. Os sites que você já vendeu continuam seus.",
   },
   {
     q: "Tem outros agentes além do robô?",
@@ -244,8 +244,8 @@ export default function RoboPage() {
                   transition={{ delay: 0.1 }}
                   className="mt-6 font-display text-5xl font-bold leading-[1.02] text-paper sm:text-6xl lg:text-[4.2rem]"
                 >
-                  O robô que acha o cliente, monta o site dele e te entrega a conversa{" "}
-                  <span className="text-gradient">pronta pra fechar.</span>
+                  Prospectar cliente todo dia é a parte mais chata de vender site.{" "}
+                  <span className="text-gradient">Agora um robô faz isso por você.</span>
                 </motion.h1>
               </div>
               <motion.div
@@ -309,11 +309,12 @@ export default function RoboPage() {
         {/* PROBLEMA */}
         <section className="border-y border-white/10 bg-[#0b0d0e] py-20">
           <Container>
-            <Titulo kicker="O problema de quem vende site">Fazer o site a IA já faz. O que trava é achar quem compra.</Titulo>
-            <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3">
+            <Titulo kicker="A dor de todo dia">Procurar, copiar, colar, mandar, esperar. E ser ignorado.</Titulo>
+            <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-2">
               {[
-                "Você passa o dia mandando mensagem na mão e quase ninguém responde.",
-                "Quando responde, pede pra ver um exemplo e a conversa esfria.",
+                "Horas no Google Maps e no Instagram caçando empresa sem site, uma por uma.",
+                "Copiar e colar a mesma mensagem 50 vezes por dia e quase ninguém responder.",
+                "Quem responde pede um exemplo, você demora pra montar e a conversa esfria.",
                 "Enquanto prospecta, não sobra tempo pra fazer os sites que já vendeu.",
               ].map((t, k) => (
                 <Reveal key={t} delay={k * 0.08} className="glass rounded-2xl p-6">
@@ -322,6 +323,11 @@ export default function RoboPage() {
                 </Reveal>
               ))}
             </div>
+            <Reveal className="mx-auto mt-10 max-w-2xl text-center">
+              <p className="text-xl font-semibold text-paper">
+                O robô faz essa parte todo dia, sozinho. Você só entra quando o cliente já quer o site.
+              </p>
+            </Reveal>
           </Container>
         </section>
 
@@ -456,7 +462,7 @@ export default function RoboPage() {
                   <p className="mt-1 text-muted">
                     O robô funciona com o Claude, a IA da Anthropic. No plano Completo a IA já vem inclusa e você usa
                     pelo painel online, sem conta no Claude. Se preferir pagar a IA direto pra Anthropic, só o que usar, o
-                    plano Robô SDR com a sua IA sai por R$ 97: você cola a sua chave no painel ou usa o seu Claude Pro ou Max.
+                    plano Robô SDR com a sua IA sai por R$ 97: você cola a sua chave de API no painel.
                   </p>
                 </div>
               </div>
