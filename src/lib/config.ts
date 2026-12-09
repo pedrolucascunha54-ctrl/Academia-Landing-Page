@@ -64,6 +64,7 @@ export const PLANOS: Plano[] = [
     itens: [
       "Painel online: funciona de qualquer computador ou celular",
       "Cole a sua chave de API da Anthropic e pague só o que usar",
+      "IA à parte, paga direto pra Anthropic: em média R$\u00a05 a 15 por mês nas conversas + até R$\u00a03 por prévia",
       "Prévias de site sem limite do robô: você paga só o que usar na sua conta",
       "Robô SDR: acha as empresas e conversa no WhatsApp",
       "Curso completo de criação de sites com IA (completo a partir do 8º dia), com aulas novas todo mês",

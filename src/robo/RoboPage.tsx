@@ -126,7 +126,7 @@ const FAQ = [
   },
   {
     q: "Preciso pagar a assinatura do Claude?",
-    a: "No plano Completo, não: a IA já vem inclusa nos R$ 197. No plano Robô SDR com a sua IA, você paga a IA direto pra Anthropic, só o que usar, pela sua chave de API, e por isso o plano custa R$ 97.",
+    a: "No plano Completo, não: a IA já vem inclusa nos R$ 197. No plano Robô SDR com a sua IA, você paga a IA direto pra Anthropic, só o que usar, pela sua chave de API, e por isso o plano custa R$ 97. Em média, as conversas do robô gastam de R$ 5 a 15 por mês e cada prévia de site no máximo R$ 3. Importante: a assinatura do Claude Pro ou Max não serve aqui, porque é outra conta. Você precisa de créditos de API no console da Anthropic (a partir de US$ 5).",
   },
   {
     q: "Quantas prévias de site eu posso fazer?",
