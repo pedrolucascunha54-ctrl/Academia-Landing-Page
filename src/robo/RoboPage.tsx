@@ -27,7 +27,7 @@ import ImageCard from "../components/ui/ImageCard";
 import { INSTAGRAM_URL, PLANOS } from "../lib/config";
 
 const IR_PLANOS = "#planos";
-const A_PARTIR = "Planos a partir de R$ 107 por mês";
+const A_PARTIR = "Planos a partir de R$ 97 por mês";
 
 function Cta({ children = "QUERO O ROBÔ", className = "" }: { children?: string; className?: string }) {
   return (
@@ -598,7 +598,7 @@ export default function RoboPage() {
           href={IR_PLANOS}
           className="flex items-center justify-between rounded-full bg-gradient-to-r from-neon to-violet px-5 py-3 text-[#0f1214]"
         >
-          <span className="text-sm font-extrabold">A partir de R$ 107/mês</span>
+          <span className="text-sm font-extrabold">A partir de R$ 97/mês</span>
           <span className="flex items-center gap-1 text-sm font-bold">
             VER PLANOS <ArrowRight className="h-4 w-4" />
           </span>

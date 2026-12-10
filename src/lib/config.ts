@@ -59,7 +59,7 @@ export const PLANOS: Plano[] = [
   {
     id: "robo-sdr",
     nome: "Robô SDR",
-    preco: "R$ 107",
+    preco: "R$ 97",
     resumo: "O robô prospectando e conversando por você todo dia. Tudo incluso, sem cobrança extra.",
     itens: [
       "Painel online: funciona de qualquer computador ou celular",
