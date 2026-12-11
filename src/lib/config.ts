@@ -1,7 +1,8 @@
 // Configurações editáveis da oferta.
 // Troque CHECKOUT_URL pelo link do checkout assim que estiver pronto.
-// Produto "Robô Vendedor de Sites" (R$ 197, era 297) na Cakto. 12x = valor do checkout com a taxa de serviço.
-const CHECKOUT_BASE = "https://pay.cakto.com.br/kxmvbvm_1412747";
+// Curso Academia Landing Page (R$ 97 pagamento único, desde 11/12/2026). 12x = valor do checkout com a taxa de serviço.
+// O Robô Vendedor de Sites saiu daqui e foi para https://meusdr.tech (a página dele continua em src/robo, sem uso).
+const CHECKOUT_BASE = "https://pay.cakto.com.br/g9i7njn_977018";
 
 // Repassa as UTMs (e o fbclid) da visita para o checkout, senão a Cakto
 // registra a venda sem origem.
@@ -23,6 +24,6 @@ export const CHECKOUT_URL = comOrigem(CHECKOUT_BASE);
 
 export const INSTAGRAM_URL = "https://www.instagram.com/jovem_visiionarioo/";
 
-export const PRICE_PROMO = "R$ 197,00";
-export const PRICE_INSTALLMENTS = "12x de R$ 21,99";
-export const PRICE_ORIGINAL = "R$ 697,00"; // só usado pelos componentes antigos do curso
+export const PRICE_ORIGINAL = "R$ 197,00";
+export const PRICE_PROMO = "R$ 97,00";
+export const PRICE_INSTALLMENTS = "12x de R$ 10,02";
